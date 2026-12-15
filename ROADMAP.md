@@ -4,7 +4,7 @@
 > **Architecture**: Burn-inspired (Rust), Go-idiomatic API
 > **Philosophy**: Correctness → Performance → Scale
 
-**Last Updated**: 2026-12-16 | **Current Version**: v0.9.24 | **Strategy**: Core → GPU → Models → Performance → Scale → Production → v1.0 LTS
+**Last Updated**: 2026-12-16 | **Current Version**: v0.9.25 | **Strategy**: Core → GPU → Models → Performance → Scale → Production → v1.0 LTS
 
 ---
 
@@ -205,7 +205,7 @@ v1.0.0 LTS → API freeze, stability guarantees
 **v0.9.0** = CPU Parallel + GPU Batching + AVX2 SIMD ✅ RELEASED (2026-05-17)
 - CPU: parallel BatchMatMul (2-4x), cache-tiled blocked MatMul (3-5x), AVX2 SIMD (3.5x)
 - GPU: batched dispatch (50→1 submits), all resource keepAlive fixes
-- Go 1.26 minimum. Combined CPU: ~20-70x for large batch MatMul.
+- Combined CPU: ~20-70x for large batch MatMul.
 - HRM GPU training validated: 160+ steps, loss converging
 
 **v0.10.0** = Distributed Multi-GPU → Q3 2026 (ADR-011)
@@ -300,7 +300,7 @@ v1.0.0 LTS → API freeze, stability guarantees
 **Architecture**:
 - ✅ **Zero CGO** (including GPU backend!)
 - ✅ **Pure Go** implementation
-- ✅ **Type-safe** generics (Go 1.25+)
+- ✅ **Type-safe** generics
 - ✅ **Backend abstraction** (CPU + WebGPU)
 - ✅ **Decorator pattern** (autodiff wraps any backend)
 
