@@ -17,7 +17,6 @@ import (
 	"github.com/born-ml/born/internal/tensor"
 	"github.com/gogpu/gputypes"
 	wgpu "github.com/gogpu/wgpu"
-	_ "github.com/gogpu/wgpu/hal/allbackends"
 )
 
 // pipelineEntry caches a compute pipeline together with its layouts.
@@ -290,9 +289,9 @@ func newHardwareBackend(backends gputypes.Backends) (*Backend, error) {
 // Used when GOGPU_GRAPHICS_API=software (CI, testing, headless).
 //
 // The adapter is reached through the public API only (ADR-005): a nil instance
-// descriptor enables every registered backend, including the software one that
-// hal/allbackends registers, and ForceFallbackAdapter selects it (Rust wgpu
-// RequestAdapterOptions::force_fallback_adapter).
+// descriptor enables every backend wgpu registers by default (the software
+// backend included since wgpu v0.35), and ForceFallbackAdapter selects it (Rust
+// wgpu RequestAdapterOptions::force_fallback_adapter).
 func newSoftwareBackend() (*Backend, error) {
 	instance, err := wgpu.CreateInstance(nil)
 	if err != nil {

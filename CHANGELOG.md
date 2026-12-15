@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Requires Go 1.27 or newer (was Go 1.26).
+- **Dependencies updated** — gogpu/wgpu v0.35.11 (was v0.34.4), gogpu/gputypes v0.9.3, gogpu/naga v0.22.9, gogpu/gpucontext v0.32.3, go-webgpu/goffi v0.6.9, go-webgpu/webgpu v0.6.1, testify v1.12.1, x/sys v0.51.0. With wgpu v0.35 the backend no longer imports `hal/allbackends` (the software backend is registered by default), and the ADR-005 guard now forbids every `hal/` and `core/` import. CI tests stable Go and the `go.mod` minimum, and checks the README requirements line against `go.mod`.
 - **WebGPU software backend through the public wgpu API** — `GOGPU_GRAPHICS_API=software` (and the automatic fallback) now gets the software adapter with `RequestAdapterOptions.ForceFallbackAdapter` instead of building a device from `wgpu/hal/software` via `NewDeviceFromHAL`. Born no longer imports `wgpu/hal` or `wgpu/core` (only the `hal/allbackends` registration), which gogpu/wgpu is moving under `internal/`; a test enforces it (ADR-005). The deprecated `wgpu.Backends*` aliases are replaced with `gputypes.Backends*`
 
 ## [0.9.24] - 2026-09-25
