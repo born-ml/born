@@ -7,15 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.25] - 2026-12-16
+
 ### Fixed
 
-- **WebGPU `Sum` returned wrong results on the software adapter** for tensors of 1024 elements or more (TASK-181). The GPU reduction relies on workgroup memory shared across a barrier, which the gogpu/wgpu software backend does not implement yet: up to wgpu v0.34.6 each invocation saw its own copy (a sum of 4096 ones came out as 16), and v0.34.7 refuses the pipeline. Software is also what Born falls back to on machines without a usable GPU. The backend now checks the sum kernels once, on the first large `Sum`, against a known input; if the pipeline is refused or the result is wrong, `Sum` runs on the CPU. A new test covers sizes across the workgroup boundary in both evaluation modes
+- **WebGPU `Sum` returned wrong results on the software adapter** for tensors of 1024 elements or more (TASK-181). The GPU reduction relies on workgroup memory shared across a barrier, which the gogpu/wgpu software backend did not implement before v0.34.8: up to wgpu v0.34.6 each invocation saw its own copy (a sum of 4096 ones came out as 16), and v0.34.7 refused the pipeline (fixed upstream in v0.34.8, included since the wgpu v0.35.11 bump in this release). Software is also what Born falls back to on machines without a usable GPU. The backend checks the sum kernels once, on the first large `Sum`, against a known input; if the pipeline is refused or the result is wrong, `Sum` runs on the CPU. A new test covers sizes across the workgroup boundary in both evaluation modes
 
 ### Changed
 
 - Requires Go 1.27 or newer (was Go 1.26).
 - **Dependencies updated** — gogpu/wgpu v0.35.11 (was v0.34.4), gogpu/gputypes v0.9.3, gogpu/naga v0.22.9, gogpu/gpucontext v0.32.3, go-webgpu/goffi v0.6.9, go-webgpu/webgpu v0.6.1, testify v1.12.1, x/sys v0.51.0. With wgpu v0.35 the backend no longer imports `hal/allbackends` (the software backend is registered by default), and the ADR-005 guard now forbids every `hal/` and `core/` import. CI tests stable Go and the `go.mod` minimum, and checks the README requirements line against `go.mod`.
-- **WebGPU software backend through the public wgpu API** — `GOGPU_GRAPHICS_API=software` (and the automatic fallback) now gets the software adapter with `RequestAdapterOptions.ForceFallbackAdapter` instead of building a device from `wgpu/hal/software` via `NewDeviceFromHAL`. Born no longer imports `wgpu/hal` or `wgpu/core` (only the `hal/allbackends` registration), which gogpu/wgpu is moving under `internal/`; a test enforces it (ADR-005). The deprecated `wgpu.Backends*` aliases are replaced with `gputypes.Backends*`
+- **WebGPU software backend through the public wgpu API** — `GOGPU_GRAPHICS_API=software` (and the automatic fallback) now gets the software adapter with `RequestAdapterOptions.ForceFallbackAdapter` instead of building a device from `wgpu/hal/software` via `NewDeviceFromHAL`. Born no longer imports `wgpu/hal` or `wgpu/core`; the blank `hal/allbackends` registration followed with the wgpu v0.35 bump (the backends are registered by default), and a test enforces it (ADR-005). The deprecated `wgpu.Backends*` aliases are replaced with `gputypes.Backends*`
 
 ## [0.9.24] - 2026-09-25
 
