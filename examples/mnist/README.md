@@ -210,4 +210,4 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for guidelines.
 ---
 
 **Generated with Born ML Framework v0.1-alpha**
-*Built with Go 1.25+ and modern ML best practices (2025)*
+*Built with Go and modern ML best practices (2025)*

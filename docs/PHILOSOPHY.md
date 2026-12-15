@@ -40,7 +40,7 @@ type Tensor[T DType, B Backend] struct
 - Entire class of bugs eliminated before runtime
 - Better IDE autocomplete and refactoring
 - Self-documenting APIs
-- Modern Go 1.25+ idioms
+- Modern Go idioms
 
 #### 3. Decorator Pattern for Composability
 
@@ -162,7 +162,7 @@ Born adapts these concepts for Go ecosystem.
 | **Dependencies** | Pure Go ✅ | OpenXLA/PJRT (C++) ❌ |
 | **Cross-compilation** | Trivial ✅ | Complex ⚠️ |
 | **Startup time** | < 100ms ✅ | Slower ⚠️ |
-| **Generics** | Go 1.25+ ✅ | Go 1.18+ ✅ |
+| **Generics** | Type-safe generics ✅ | Go 1.18+ ✅ |
 | **Maturity** | Early development ⚠️ | More mature ✅ |
 
 ### Born vs Gorgonia
@@ -265,7 +265,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 - Tokenizers (TikToken, BPE), streaming text generation
 
 ### Phase 4: Performance ✅ COMPLETE
-- CPU parallel MatMul, cache-tiled blocking, AVX2 SIMD (Go 1.26 `goexperiment.simd`)
+- CPU parallel MatMul, cache-tiled blocking, AVX2 SIMD (`GOEXPERIMENT=simd`)
 - GPU shared encoder (ADR-012): utilization 55→80%
 - GPU memory pool (ADR-016/017): TieredPool from device.Limits(), explicit Release lifecycle
 - GPU buffer leak eliminated: 0 GC warnings (was 43K/step)

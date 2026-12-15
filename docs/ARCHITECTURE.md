@@ -128,7 +128,7 @@ Three-layer SIMD architecture with always-on dispatch via `golang.org/x/sys/cpu`
 | Layer | Build | Platform |
 |-------|-------|----------|
 | **Vendored asm** (avo-generated Plan 9 `.s`) | Default `go build` | amd64 |
-| **archsimd** (Go 1.26+ intrinsics) | `GOEXPERIMENT=simd` | amd64 |
+| **archsimd** (standard-library SIMD intrinsics) | `GOEXPERIMENT=simd` | amd64 |
 | **Scalar fallback** | Always | All platforms |
 
 **AVX2+FMA GEMM micro-kernel** — 6×16 register-blocked (12 YMM accumulators), avo-generated. BirdNET v2.4: 1450ms → 408ms per inference (3.55× end-to-end). Allocation-free via pooled packing scratch (`sync.Pool`).
