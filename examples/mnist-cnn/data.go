@@ -317,10 +317,10 @@ func (d *MNISTData) Split(validationRatio float32) (*MNISTData, *MNISTData) {
 	splitIdx := int(float32(numSamples) * (1.0 - validationRatio))
 
 	return &MNISTData{
-			Images: d.Images[:splitIdx],
-			Labels: d.Labels[:splitIdx],
-		}, &MNISTData{
-			Images: d.Images[splitIdx:],
-			Labels: d.Labels[splitIdx:],
-		}
+		Images: d.Images[:splitIdx],
+		Labels: d.Labels[:splitIdx],
+	}, &MNISTData{
+		Images: d.Images[splitIdx:],
+		Labels: d.Labels[splitIdx:],
+	}
 }

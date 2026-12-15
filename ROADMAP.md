@@ -4,7 +4,7 @@
 > **Architecture**: Burn-inspired (Rust), Go-idiomatic API
 > **Philosophy**: Correctness → Performance → Scale
 
-**Last Updated**: 2026-09-25 | **Current Version**: v0.9.24 | **Go**: 1.26+ | **Strategy**: Core → GPU → Models → Performance → Scale → Production → v1.0 LTS
+**Last Updated**: 2026-12-16 | **Current Version**: v0.9.24 | **Strategy**: Core → GPU → Models → Performance → Scale → Production → v1.0 LTS
 
 ---
 
@@ -574,7 +574,7 @@ See [CHANGELOG.md](CHANGELOG.md) for full details.
 - CHANGELOG.md - Release history
 
 **Development**:
-- Go 1.25+ required
+- Go version per [README](README.md) requirements
 - golangci-lint for quality
 - gogpu/wgpu for WebGPU (pure Go, zero runtime dependencies)
 

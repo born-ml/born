@@ -4,7 +4,6 @@
   <img src="assets/born.png" alt="Born ML Framework - Inspired by Burn" width="800">
 </p>
 
-[![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go)](https://go.dev/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/born-ml/born.svg)](https://pkg.go.dev/github.com/born-ml/born)
 [![Go Report Card](https://goreportcard.com/badge/github.com/born-ml/born)](https://goreportcard.com/report/github.com/born-ml/born)
 [![Pure Go](https://img.shields.io/badge/100%25-Pure_Go-00ADD8)](https://golang.org/)
@@ -14,6 +13,8 @@
 [![Codecov](https://codecov.io/gh/born-ml/born/branch/main/graph/badge.svg?token=CODECOV_TOKEN)](https://codecov.io/gh/born-ml/born)
 [![Discussions](https://img.shields.io/github/discussions/born-ml/born?logo=github&label=Discussions)](https://github.com/born-ml/born/discussions)
 <a href="https://opencollective.com/born-ml"><img src="https://opencollective.com/born-ml/all/badge.svg?label=financial+contributors" alt="Financial Contributors on Open Collective"></a>
+
+**Requirements:** Go 1.27 or newer
 
 > **"Models are born production-ready"**
 
@@ -112,9 +113,10 @@ make install
 ### Development Setup
 
 **Requirements**:
-- Go 1.26+ (1.26 required for optional SIMD support via `GOEXPERIMENT=simd`)
 - Make (optional, but recommended)
 - golangci-lint (for linting)
+
+Optional SIMD kernels are built with `GOEXPERIMENT=simd`.
 
 **Build**:
 ```bash
